@@ -49,6 +49,7 @@ Dans un iframe, la carte affiche un lien « Ouvrir en plein écran ».
 |---|---|
 | `index.html` | la carte : page unique, données incluses (Leaflet et fonds de carte chargés en ligne) |
 | `plans/<année>/` | tuiles des plans anciens (XYZ, WebP) : `1899`, `1889`, `1855`, `1811`, et `vignette.webp` (un carré pris au milieu du plan, pour la fiche) |
+| `test-allmaps/` | preuve de concept Leaflet + [Allmaps](https://allmaps.org/) : plans anciens de Marseille (Archives municipales) chargés en IIIF et déformés à la volée ; au choix dans le menu des couches ou par `?plan=` (`delavau` par défaut) : `brochier`, plan des alignements des années 1830 (78 Fi 103, `marseille-78fi103.json`, calé sur 10 monuments et carrefours, écart moyen ≈ 20 m) et `delavau`, plan du territoire au 1/25 000 de 1819-1830 en 4 feuilles (78 Fi 129 à 132, `marseille-delavau-1830.json`, calé sur le quadrillage de la carte, coordonnées Cassini depuis l’Observatoire de Paris, et 16 repères ; écart médian ≈ 50 m, détail dans `marseille-delavau-1830-controle.json`) ; `?annotation=<url>` charge une autre annotation, `?mode=avant-apres` ouvre le comparateur avant / après |
 | `.nojekyll` | demande à GitHub Pages de servir les fichiers tels quels |
 | `README.md` | ce fichier |
 

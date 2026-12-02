@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test Allmaps</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* Mêmes couleurs et mêmes composants que la carte principale (../index.html) */
+:root {
+  --turquoise: #2FAAAF; --jaune: #E9B400; --violet: #9460A4; --gris: #ADA796; --rouge: #C03730;
+  --encre: #1d1d1b; --doux: #5f5b52; --fond: #ffffff; --trait: #d9d5cb; --survol: #f3f1ec; --lien: #1f7a7e;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--encre); background: var(--fond); }
+#carte { position: absolute; inset: 0; }
+a { color: var(--lien); }
+:focus-visible { outline: 2px solid var(--turquoise); outline-offset: 1px; }
+[hidden] { display: none !important; }
+.intitule { display: block; font-size: 12px; font-weight: 600; color: var(--doux); margin: 14px 0 6px;
+  text-transform: uppercase; letter-spacing: .03em; }
+
+/* Panneau de gauche : titre, affichage, source */
+.panneau { position: absolute; z-index: 1000; top: 12px; left: 12px; width: 320px; max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px); display: flex; flex-direction: column;
+  background: var(--fond); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.2); }
+.bandeau { display: flex; flex: none; height: 6px; border-radius: 10px 10px 0 0; overflow: hidden; }
+.bandeau span { flex: 1; }
+.panneau header { position: relative; flex: none; padding: 12px 44px 10px 16px; }
+.panneau h1 { font-size: 17px; margin: 0; line-height: 1.25; }
+.panneau header p { margin: 4px 0 0; color: var(--doux); font-size: 13px; }
+#replier { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border: 0; border-radius: 6px;
+  background: none; color: var(--doux); font-size: 16px; cursor: pointer; }
+#replier:hover { background: var(--survol); }
+.panneau.replie .corps, .panneau.replie header p, .panneau.replie footer { display: none; }
+.corps { padding: 0 16px 14px; border-top: 1px solid var(--trait); overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--gris) transparent; }
+
+/* Mode d'affichage : boutons segmentés */
+.segments { display: flex; padding: 3px; background: var(--survol); border-radius: 8px; }
+.segments button { flex: 1; font: inherit; font-size: 14px; padding: 6px 8px; border: 0; border-radius: 6px;
+  background: none; color: var(--doux); cursor: pointer; }
+.segments button[aria-pressed="true"] { background: var(--fond); color: var(--encre); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.aide { margin: 6px 0 0; font-size: 12px; color: var(--doux); }
+
+/* Opacité */
+.opacite { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.opacite span { flex: none; font-size: 13px; color: var(--doux); }
+.opacite output { flex: none; width: 40px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--doux); }
+.opacite input { flex: 1; min-width: 0; accent-color: var(--turquoise); }
+#masquer { flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: none;
+  color: var(--doux); cursor: pointer; display: grid; place-items: center; }
+#masquer:hover { background: var(--survol); color: var(--encre); }
+#masquer[aria-pressed="true"] { color: var(--rouge); }
+
+/* Message de chargement ou d'erreur (masqué une fois le plan affiché) */
+#etat { margin: 12px 0 0; font-size: 13px; color: var(--doux); }
+#etat:empty { display: none; }
+#etat.erreur { color: var(--rouge); }
+
+.panneau footer { flex: none; padding: 8px 16px; border-top: 1px solid var(--trait); background: #faf9f6;
+  font-size: 12px; color: var(--doux); border-radius: 0 0 10px 10px; }
+
+/* Menu des couches (à droite) : plans anciens, fonds de carte */
+.couches { position: relative; background: var(--fond); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.2); }
+.couches-bouton { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px;
+  background: var(--fond); color: var(--encre); cursor: pointer; }
+.couches-bouton:hover { background: var(--survol); }
+.couches.ouvert .couches-bouton { display: none; }
+.couches-boite { width: 290px; max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 4px 12px 12px; scrollbar-width: thin; scrollbar-color: var(--gris) transparent; }
+.couches:not(.ouvert) .couches-boite { display: none; }
+.couches-tete { display: flex; align-items: center; justify-content: space-between; position: sticky; top: -4px;
+  background: var(--fond); padding: 6px 0 2px; z-index: 1; }
+.couches-tete h2 { font-size: 15px; margin: 0; }
+.couches-fermer { width: 30px; height: 30px; border: 0; border-radius: 6px; background: none; color: var(--doux);
+  font-size: 20px; line-height: 1; cursor: pointer; }
+.couches-fermer:hover { background: var(--survol); }
+.couches fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 6px; }
+.couches legend { padding: 0; }
+.fiche { position: relative; display: flex; gap: 10px; align-items: center; padding: 5px; border: 1px solid var(--trait);
+  border-radius: 8px; cursor: pointer; }
+.fiche:hover { background: var(--survol); }
+.fiche input { position: absolute; opacity: 0; pointer-events: none; }
+.fiche:has(input:checked) { border-color: var(--turquoise); box-shadow: inset 0 0 0 1px var(--turquoise); background: #f2fafa; }
+.fiche:has(input:focus-visible) { outline: 2px solid var(--turquoise); outline-offset: 1px; }
+.fiche:has(input:disabled) { opacity: .5; cursor: default; }
+.fiche img { flex: none; width: 44px; height: 44px; border-radius: 5px; object-fit: cover; background: var(--survol); }
+.fiche b { display: block; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.fiche small { display: block; color: var(--doux); font-size: 12px; margin-top: 1px; }
+.fonds .fiche img { width: 32px; height: 32px; }
+.fonds .fiche b { font-weight: 500; }
+
+/* Avant / après : séparateur vertical déplaçable */
+.rideau { position: absolute; top: 0; bottom: 0; width: 24px; margin-left: -12px; z-index: 650;
+  cursor: ew-resize; touch-action: none; display: none; }
+.rideau.actif { display: block; }
+.rideau::before { content: ""; position: absolute; top: 0; bottom: 0; left: 11px; width: 2px;
+  background: var(--fond); box-shadow: 0 0 4px rgba(0,0,0,.5); }
+.rideau .poignee { position: absolute; bottom: 64px; left: 50%; width: 38px; height: 38px; margin-left: -19px;
+  border-radius: 50%; background: var(--fond); border: 2px solid var(--turquoise); box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  display: grid; place-items: center; color: var(--encre); }
+.rideau:focus { outline: none; }
+.rideau:focus-visible .poignee { outline: 2px solid var(--turquoise); outline-offset: 2px; }
+.rideau .etiquette { position: absolute; bottom: 24px; white-space: nowrap; font-size: 12px; font-weight: 600;
+  background: rgba(255,255,255,.92); padding: 3px 9px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.rideau .etiquette.avant { right: 18px; }
+.rideau .etiquette.apres { left: 18px; }
+
+@media (max-width: 600px) {
+  .panneau { top: 8px; left: 8px; right: 8px; width: auto; max-width: none; max-height: 50vh; }
+  .panneau h1 { font-size: 16px; }
+  .panneau header { padding-bottom: 8px; }
+  .panneau header p, .aide { display: none; }
+  .intitule { margin-top: 10px; }
+  .panneau footer { padding: 6px 16px; }
+  /* zoom et couches en bas à droite, au-dessus de l'échelle et de l'attribution */
+  .leaflet-top.leaflet-right { top: auto; bottom: 46px; }
+  /* menu des couches ouvert : volet en bas de l'écran ; le zoom s'efface le temps qu'il est ouvert */
+  .couches.ouvert { position: fixed; left: 0; right: 0; bottom: 0; margin: 0 !important; border-radius: 12px 12px 0 0; }
+  .couches.ouvert .couches-boite { width: auto; max-height: 70vh; }
+  .leaflet-top.leaflet-right:has(.couches.ouvert) .leaflet-control-zoom { visibility: hidden; }
+  .rideau .poignee { bottom: 96px; }
+  .rideau .etiquette { bottom: 56px; }
+}
+</style>
+</head>
+<body>
+<div id="carte"></div>
+
+<section class="panneau" id="panneau" aria-labelledby="titre">
+  <div class="bandeau" aria-hidden="true"><span style="background:var(--turquoise)"></span><span style="background:var(--jaune)"></span><span style="background:var(--violet)"></span><span style="background:var(--gris)"></span></div>
+  <header>
+    <h1 id="titre">Plans anciens de Marseille</h1>
+    <p>Test Allmaps : plans d'archives superposés à la carte actuelle.</p>
+    <button id="replier" aria-expanded="true" aria-controls="corps" title="Replier le panneau">▴</button>
+  </header>
+  <div class="corps" id="corps">
+    <span class="intitule" id="titre-affichage">Affichage</span>
+    <div class="segments" role="group" aria-labelledby="titre-affichage">
+      <button type="button" id="modeSuperposer" aria-pressed="true">Superposer</button>
+      <button type="button" id="modeAvantApres" aria-pressed="false">Avant / après</button>
+    </div>
+    <p class="aide" id="aideMode"></p>
+    <div class="opacite">
+      <span id="titre-opacite">Opacité</span>
+      <input type="range" id="opacite" min="0" max="1" step="0.05" value="1" aria-labelledby="titre-opacite">
+      <output id="valeurOpacite" for="opacite">100 %</output>
+      <button type="button" id="masquer" aria-pressed="false" title="Masquer le plan (touche espace)" aria-label="Masquer le plan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="barre" d="M4 4l16 16" style="display:none"/></svg>
+      </button>
+    </div>
+    <p id="etat" role="status">Chargement du plan…</p>
+  </div>
+  <footer id="source"></footer>
+</section>
+
+<script type="module">
+// Preuve de concept Leaflet + Allmaps : plans anciens de Marseille servis en IIIF par les
+// Archives municipales de Marseille, déformés à la volée (WebGL) d'après des Georeference Annotations.
+//
+// Deux plans (PLANS ci-dessous), au choix dans le menu des couches ou par ?plan=delavau|brochier
+// (delavau par défaut) :
+// - delavau : 78 Fi 129 à 132, plan du territoire au 1/25 000 (1819-1830), 4 feuilles ;
+//   marseille-delavau-1830.json, calé sur le quadrillage de la carte (coordonnées Cassini
+//   depuis l'Observatoire de Paris) et 16 repères (mesures et script : calage-delavau/) ;
+// - brochier : 78 Fi 103, années 1830 ; marseille-78fi103.json, calé sur 10 monuments et
+//   carrefours relevés sur le Plan IGN, transformation affine.
+// Une autre annotation peut être passée dans l'URL : ?annotation=https://annotations.allmaps.org/…
+// et ?mode=avant-apres ouvre la page avec le séparateur avant / après.
+//
+// Leaflet est chargé en module ES depuis la même URL que celle importée par
+// @allmaps/leaflet, pour que les deux partagent la même instance.
+import * as L from "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/+esm";
+import { WarpedMapLayer } from "https://cdn.jsdelivr.net/npm/@allmaps/leaflet@1.0.0-beta.55/+esm";
+
+const ARK = "https://archives.marseille.fr/ark:/82766/";
+const IIIF = "https://archives.marseille.fr/iiif/pool1/marseille/documents/AC13055_78Fi/";
+const lienArk = (ark, texte) => `<a href="${ARK}${ark}" target="_blank" rel="noopener">${texte}</a>`;
+const PLANS = {
+  delavau: {
+    titre: "Plan topographique du territoire",
+    date: "1819-1830",
+    detail: "Delavau, 1/25 000, 4 feuilles",
+    vignette: IIIF + "AC13055_78Fi131/FOND.TIF/4400,300,2400,2400/88,88/0/default.jpg",
+    source: "Plan topographique de la ville de Marseille et de la totalité de son territoire, M. Delavau, 1819-1830 – AM Marseille, 78 Fi " +
+      [["567034.3133794", "129"], ["567035.3133795", "130"], ["567036.3133796", "131"], ["567037.3133797", "132"]].map(([a, n]) => lienArk(a, n)).join(", "),
+    annotation: "marseille-delavau-1830.json",
+  },
+  brochier: {
+    titre: "Projets d'alignements",
+    date: "Années 1830",
+    detail: "Ville et faubourgs",
+    vignette: IIIF + "AC13055_78Fi103/FOND.TIF/3000,3300,3400,3400/88,88/0/default.jpg",
+    source: "Plan général des projets d'alignements, attribué à Th. Brochier, années 1830 – " + lienArk("567012.3133773", "AM Marseille, 78 Fi 103"),
+    annotation: "marseille-78fi103.json",
+  },
+};
+const params = new URLSearchParams(location.search);
+const annotationLibre = params.get("annotation");
+let planId = PLANS[params.get("plan")] ? params.get("plan") : "delavau";
+const $ = (id) => document.getElementById(id);
+const surTelephone = () => matchMedia("(max-width: 600px)").matches;
+
+// --- Carte et fonds
+const carte = L.map("carte", {
+  center: [43.2965, 5.3740], zoom: 14, zoomControl: false,
+  // les animations de zoom de plus d'un niveau ne sont pas gérées par Allmaps
+  zoomAnimationThreshold: 1
+});
+const geopf = (couche, format) => "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM" +
+  "&LAYER=" + couche + "&FORMAT=" + format + "&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
+const IGN = '&copy; <a href="https://www.ign.fr/">IGN</a> – Géoplateforme';
+const vignetteFond = (url) => url.replace("{z}", 13).replace("{x}", 4218).replace("{y}", 2999); // tuile du centre de Marseille
+const FONDS = [
+  { nom: "Plan IGN", url: geopf("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2", "image/png"), attribution: IGN },
+  { nom: "Photographies aériennes", url: geopf("ORTHOIMAGERY.ORTHOPHOTOS", "image/jpeg"), attribution: IGN },
+  { nom: "OpenStreetMap", url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    attribution: '&copy; contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
+];
+FONDS.forEach((f) => { f.couche = L.tileLayer(f.url, { maxZoom: 20, maxNativeZoom: 19, attribution: f.attribution }); });
+let fondActif = FONDS[0].couche.addTo(carte);
+L.control.scale({ imperial: false }).addTo(carte);
+carte.attributionControl.setPrefix('<a href="https://leafletjs.com/">Leaflet</a>');
+carte.attributionControl.addAttribution('Plans : AM Marseille – <a href="https://allmaps.org/">Allmaps</a>');
+
+const planAncien = new WarpedMapLayer().addTo(carte);
+window.poc = { L, carte, planAncien }; // pour explorer depuis la console
+
+// --- Menu des couches (à droite) : plans anciens, fonds de carte
+const Couches = L.Control.extend({
+  options: { position: "topright" },
+  onAdd() {
+    const div = L.DomUtil.create("div", "couches leaflet-control");
+    div.innerHTML = `
+      <button type="button" class="couches-bouton" aria-expanded="false" aria-controls="couches-boite" title="Couches">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3 2 8.5 12 14l10-5.5z"/><path d="m2 13 10 5.5L22 13"/><path d="m2 17.5 10 5.5 10-5.5" opacity=".5"/></svg>
+      </button>
+      <div class="couches-boite" id="couches-boite" role="region" aria-label="Couches">
+        <div class="couches-tete"><h2>Couches</h2><button type="button" class="couches-fermer" title="Fermer" aria-label="Fermer le menu des couches">×</button></div>
+        <fieldset id="plans"><legend class="intitule">Plan ancien</legend>${Object.entries(PLANS).map(([id, p]) => `
+          <label class="fiche"><input type="radio" name="plan" value="${id}">
+            <img src="${p.vignette}" alt="" loading="lazy" width="44" height="44">
+            <span><b>${p.titre}</b><small>${p.date} · ${p.detail}</small></span></label>`).join("")}
+        </fieldset>
+        <fieldset class="fonds"><legend class="intitule">Fond de carte</legend>${FONDS.map((f, i) => `
+          <label class="fiche"><input type="radio" name="fond" value="${i}"${i ? "" : " checked"}>
+            <img src="${vignetteFond(f.url)}" alt="" loading="lazy" width="32" height="32"><span><b>${f.nom}</b></span></label>`).join("")}
+        </fieldset>
+      </div>`;
+    L.DomEvent.disableClickPropagation(div);
+    L.DomEvent.disableScrollPropagation(div);
+    return div;
+  },
+});
+const menu = new Couches().addTo(carte).getContainer();
+L.control.zoom({ position: "topright", zoomInTitle: "Zoom avant", zoomOutTitle: "Zoom arrière" }).addTo(carte);
+const ouvrirMenu = (oui) => {
+  menu.classList.toggle("ouvert", oui);
+  menu.querySelector(".couches-bouton").setAttribute("aria-expanded", String(oui));
+  if (oui) menu.querySelector("input:checked")?.focus({ preventScroll: true });
+  if (oui && surTelephone()) replier(true); // le volet des couches et le panneau ne tiennent pas ensemble
+};
+menu.querySelector(".couches-bouton").addEventListener("click", () => ouvrirMenu(true));
+menu.querySelector(".couches-fermer").addEventListener("click", () => { ouvrirMenu(false); menu.querySelector(".couches-bouton").focus(); });
+menu.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("ouvert")) { ouvrirMenu(false); menu.querySelector(".couches-bouton").focus(); } });
+const radiosPlan = [...menu.querySelectorAll('input[name="plan"]')];
+menu.querySelectorAll('input[name="fond"]').forEach((r) => r.addEventListener("change", () => {
+  carte.removeLayer(fondActif);
+  fondActif = FONDS[r.value].couche.addTo(carte);
+  fondActif.bringToBack();
+}));
+
+// --- Panneau : repli
+const panneau = $("panneau"), boutonReplier = $("replier");
+const replier = (oui) => {
+  panneau.classList.toggle("replie", oui);
+  boutonReplier.textContent = oui ? "▾" : "▴";
+  boutonReplier.setAttribute("aria-expanded", String(!oui));
+  boutonReplier.title = oui ? "Déplier le panneau" : "Replier le panneau";
+};
+boutonReplier.addEventListener("click", () => replier(!panneau.classList.contains("replie")));
+L.DomEvent.disableClickPropagation(panneau);
+L.DomEvent.disableScrollPropagation(panneau);
+
+// --- Opacité et masquage
+const opacite = $("opacite"), masquer = $("masquer");
+const majOpacite = () => {
+  const cache = masquer.getAttribute("aria-pressed") === "true";
+  $("valeurOpacite").value = Math.round(opacite.value * 100) + " %";
+  masquer.querySelector(".barre").style.display = cache ? "" : "none";
+  planAncien.setOpacity(cache ? 0 : Number(opacite.value));
+  // sinon l'opacité ne s'applique qu'au prochain déplacement de la carte ; Allmaps lève une
+  // erreur si la carte n'a pas encore de taille (volet masqué, redimensionnement) : sans gravité
+  try { planAncien.nativeUpdate(); } catch (e) { console.warn(e); }
+};
+const basculerMasque = () => { masquer.setAttribute("aria-pressed", String(masquer.getAttribute("aria-pressed") !== "true")); majOpacite(); };
+opacite.addEventListener("input", majOpacite);
+masquer.addEventListener("click", basculerMasque);
+document.addEventListener("keydown", (e) => {
+  if (e.code === "Space" && e.target === document.body) { e.preventDefault(); basculerMasque(); }
+});
+
+// --- Avant / après : le plan ancien n'est dessiné qu'à gauche du séparateur.
+// On découpe (clip-path) le canvas WebGL d'Allmaps ; sa position change quand on déplace
+// ou zoome la carte, d'où le recalcul à chaque image tant que le mode est actif.
+const rideau = L.DomUtil.create("div", "rideau", carte.getContainer());
+rideau.tabIndex = 0;
+rideau.setAttribute("role", "slider");
+rideau.setAttribute("aria-label", "Séparateur avant / après");
+rideau.setAttribute("aria-valuemin", "0");
+rideau.setAttribute("aria-valuemax", "100");
+rideau.innerHTML = '<span class="etiquette avant"></span>' +
+  '<span class="poignee" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>' +
+  '<span class="etiquette apres">Aujourd\'hui</span>';
+let avantApres = false;
+let position = 0.5; // fraction de la largeur de la carte
+let boucle = null;
+
+// Position de départ : milieu de la partie du plan visible à l'écran (hors panneau),
+// pour que la coupure tombe toujours sur le plan
+const positionInitiale = () => {
+  const c = carte.getContainer().getBoundingClientRect(), p = panneau.getBoundingClientRect();
+  let gauche = surTelephone() || panneau.classList.contains("replie") ? 0 : p.right - c.left;
+  let droite = !surTelephone() && menu.classList.contains("ouvert") ? menu.getBoundingClientRect().left - c.left : c.width;
+  try {
+    const b = L.latLngBounds(planAncien.getBounds());
+    const a = carte.latLngToContainerPoint(b.getNorthWest()), z = carte.latLngToContainerPoint(b.getSouthEast());
+    const g = Math.max(gauche, Math.min(a.x, z.x)), d = Math.min(droite, Math.max(a.x, z.x));
+    if (d - g > 40) { gauche = g; droite = d; }
+  } catch (e) { /* plan pas encore chargé */ }
+  return Math.min(0.95, Math.max(0.05, (gauche + droite) / 2 / c.width));
+};
+const decouper = () => {
+  const canvas = planAncien.canvas;
+  if (!canvas) return;
+  if (!avantApres) { canvas.style.clipPath = ""; return; }
+  const c = carte.getContainer().getBoundingClientRect();
+  const r = canvas.getBoundingClientRect();
+  const echelle = canvas.offsetWidth ? r.width / canvas.offsetWidth : 1; // pendant l'animation de zoom
+  const x = c.left + position * c.width;
+  canvas.style.clipPath = "inset(0 " + Math.max(0, (r.right - x) / echelle) + "px 0 0)";
+};
+const placerRideau = () => {
+  rideau.style.left = (position * 100) + "%";
+  rideau.setAttribute("aria-valuenow", String(Math.round(position * 100)));
+  decouper();
+};
+const tourner = () => { decouper(); boucle = requestAnimationFrame(tourner); };
+const choisirMode = (aa) => {
+  avantApres = aa;
+  $("modeSuperposer").setAttribute("aria-pressed", String(!aa));
+  $("modeAvantApres").setAttribute("aria-pressed", String(aa));
+  $("aideMode").textContent = aa
+    ? "Glissez le séparateur (ou flèches ← →) : plan ancien à gauche, carte actuelle à droite."
+    : "Le plan recouvre la carte actuelle ; réglez son opacité pour comparer.";
+  rideau.classList.toggle("actif", aa);
+  cancelAnimationFrame(boucle);
+  if (aa) {
+    if (surTelephone()) replier(true);
+    position = positionInitiale(); placerRideau(); tourner();
+  } else decouper();
+  const u = new URL(location.href);
+  if (aa) u.searchParams.set("mode", "avant-apres"); else u.searchParams.delete("mode");
+  history.replaceState(null, "", u);
+};
+$("modeSuperposer").addEventListener("click", () => choisirMode(false));
+$("modeAvantApres").addEventListener("click", () => choisirMode(true));
+
+// Glisser le séparateur (souris et doigt) sans déplacer la carte
+L.DomEvent.disableClickPropagation(rideau);
+rideau.addEventListener("pointerdown", (e) => {
+  e.preventDefault(); e.stopPropagation();
+  rideau.setPointerCapture(e.pointerId);
+  rideau.focus();
+});
+rideau.addEventListener("pointermove", (e) => {
+  if (!rideau.hasPointerCapture(e.pointerId)) return;
+  const c = carte.getContainer().getBoundingClientRect();
+  position = Math.min(1, Math.max(0, (e.clientX - c.left) / c.width));
+  placerRideau();
+});
+rideau.addEventListener("keydown", (e) => {
+  const pas = e.shiftKey ? 0.1 : 0.02;
+  if (e.key === "ArrowLeft") position = Math.max(0, position - pas);
+  else if (e.key === "ArrowRight") position = Math.min(1, position + pas);
+  else return;
+  e.preventDefault(); e.stopPropagation();
+  placerRideau();
+});
+
+// --- Chargement d'un plan
+const lireJson = (url) => fetch(url).then((r) => {
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+});
+const etat = $("etat");
+let chargement = 0;
+const chargerPlan = async (id) => {
+  const jeton = ++chargement;
+  const p = PLANS[id];
+  planId = id;
+  radiosPlan.forEach((r) => { r.checked = r.value === id; r.disabled = Boolean(annotationLibre); });
+  const annotationUrl = annotationLibre || new URL(p.annotation, location.href).href;
+  $("source").innerHTML = annotationLibre ? "Annotation passée dans l'URL." : p.source;
+  rideau.querySelector(".avant").textContent = annotationLibre ? "Plan ancien" : p.date;
+  etat.classList.remove("erreur");
+  etat.textContent = "Chargement du plan…";
+  planAncien.clear();
+  try {
+    const annotation = await lireJson(annotationUrl);
+    if (jeton !== chargement) return; // un autre plan a été choisi entre-temps
+    await planAncien.addGeoreferenceAnnotation(annotation);
+    majOpacite();
+
+    // Recadrage sur le plan, en laissant de côté la place du panneau et du menu ouvert sur ordinateur
+    // (une erreur ici ne doit pas passer pour un échec de chargement)
+    try {
+      const bbox = planAncien.getBounds(), c = carte.getContainer().getBoundingClientRect();
+      const g = surTelephone() ? 0 : panneau.getBoundingClientRect().right - c.left;
+      const d = !surTelephone() && menu.classList.contains("ouvert") ? c.right - menu.getBoundingClientRect().left : 0;
+      if (bbox) carte.fitBounds(bbox, { paddingTopLeft: [g, 0], paddingBottomRight: [d, 0] });
+    } catch (e) { console.warn(e); }
+    if (avantApres) { position = positionInitiale(); placerRideau(); }
+    etat.textContent = "";
+  } catch (err) {
+    console.error(err);
+    etat.textContent = "Impossible de charger l'annotation : " + err.message;
+    etat.classList.add("erreur");
+  }
+};
+radiosPlan.forEach((r) => r.addEventListener("change", () => {
+  const u = new URL(location.href);
+  u.searchParams.set("plan", r.value);
+  history.replaceState(null, "", u);
+  if (surTelephone()) ouvrirMenu(false);
+  chargerPlan(r.value);
+}));
+
+ouvrirMenu(matchMedia("(min-width: 1000px)").matches); // ouvert d'emblée sur grand écran
+choisirMode(params.get("mode") === "avant-apres");
+chargerPlan(planId);
+</script>
+</body>
+</html>

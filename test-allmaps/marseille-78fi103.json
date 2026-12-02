@@ -1,0 +1,221 @@
+{
+  "type": "AnnotationPage",
+  "@context": "http://www.w3.org/ns/anno.jsonld",
+  "items": [
+    {
+      "id": "https://medrbx.github.io/carte-bnr/test-allmaps/marseille-78fi103.json#carte",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "motivation": "georeferencing",
+      "target": {
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://archives.marseille.fr/iiif/pool1/marseille/documents/AC13055_78Fi/AC13055_78Fi103/FOND.TIF",
+          "type": "ImageService3",
+          "width": 12131,
+          "height": 8791,
+          "partOf": [
+            {
+              "id": "https://archives.marseille.fr/ark:/82766/567012.3133773/canvas/0/1",
+              "type": "Canvas",
+              "partOf": [
+                {
+                  "id": "https://archives.marseille.fr/ark:/82766/567012.3133773/manifest",
+                  "type": "Manifest"
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg width=\"12131\" height=\"8791\"><polygon points=\"531,379 11752,379 11752,8378 531,8378\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "polynomial",
+          "options": {
+            "order": 1
+          }
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                3482,
+                5167
+              ],
+              "nom": "Fort Saint-Jean, tour du Roi René"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                5.362862,
+                43.294707
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                3146,
+                4905
+              ],
+              "nom": "Fort Saint-Jean, pointe ouest"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                5.360878,
+                43.295777
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                3418,
+                6099
+              ],
+              "nom": "Fort Saint-Nicolas, centre du fort haut"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                5.362551,
+                43.290865
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                5735,
+                3286
+              ],
+              "nom": "Porte d'Aix (place)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                5.374696,
+                43.302071
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                7400,
+                7469
+              ],
+              "nom": "Place Castellane (centre)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                5.38373,
+                43.285984
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                7764,
+                4008
+              ],
+              "nom": "Réformés (carrefour Canebière / Libération / Roosevelt)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                5.385447,
+                43.299244
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                4012,
+                6311
+              ],
+              "nom": "Abbaye Saint-Victor"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                5.365566,
+                43.290373
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                7904,
+                5510
+              ],
+              "nom": "La Plaine, angle sud (rue Saint-Pierre)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                5.386026,
+                43.293997
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                4818,
+                4758
+              ],
+              "nom": "Hôtel de Ville (quai du Port)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                5.369847,
+                43.296503
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                6317,
+                4680
+              ],
+              "nom": "Canebière / cours Belsunce / cours Saint-Louis"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                5.37784,
+                43.296464
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+[
+ {
+  "nom": "Île d'If (centre)",
+  "feuille": "78 Fi 131",
+  "actuel": [
+   5.325923,
+   43.279892
+  ],
+  "plan": [
+   5.3259474,
+   43.2791338
+  ],
+  "ecart_m": 84,
+  "retenu": true
+ },
+ {
+  "nom": "Îlot de Tiboulen (Frioul)",
+  "feuille": "78 Fi 131",
+  "actuel": [
+   5.28614,
+   43.279705
+  ],
+  "plan": [
+   5.2863473,
+   43.2798059
+  ],
+  "ecart_m": 20,
+  "retenu": true
+ },
+ {
+  "nom": "Pointe Brigantin (Ratonneau)",
+  "feuille": "78 Fi 131",
+  "actuel": [
+   5.293007,
+   43.280517
+  ],
+  "plan": [
+   5.2923528,
+   43.2806891
+  ],
+  "ecart_m": 56,
+  "retenu": true
+ },
+ {
+  "nom": "Île Tiboulen de Maïre",
+  "feuille": "78 Fi 131",
+  "actuel": [
+   5.326352,
+   43.214528
+  ],
+  "plan": [
+   5.3259599,
+   43.2143057
+  ],
+  "ecart_m": 40,
+  "retenu": true
+ },
+ {
+  "nom": "Île Maïre, pointe ouest",
+  "feuille": "78 Fi 131",
+  "actuel": [
+   5.328712,
+   43.212339
+  ],
+  "plan": [
+   5.3288011,
+   43.2128416
+  ],
+  "ecart_m": 56,
+  "retenu": true
+ },
+ {
+  "nom": "Cap Croisette",
+  "feuille": "78 Fi 131",
+  "actuel": [
+   5.338283,
+   43.214184
+  ],
+  "plan": [
+   5.335939,
+   43.2145513
+  ],
+  "ecart_m": 195,
+  "retenu": false
+ },
+ {
+  "nom": "Église Saint-Henri",
+  "feuille": "78 Fi 129",
+  "actuel": [
+   5.33246,
+   43.35982
+  ],
+  "plan": [
+   5.3333071,
+   43.3597399
+  ],
+  "ecart_m": 69,
+  "retenu": true
+ },
+ {
+  "nom": "Église Saint-Louis",
+  "feuille": "78 Fi 129",
+  "actuel": [
+   5.35797,
+   43.3484
+  ],
+  "plan": [
+   5.359992,
+   43.3458103
+  ],
+  "ecart_m": 331,
+  "retenu": false
+ },
+ {
+  "nom": "Notre-Dame Limite",
+  "feuille": "78 Fi 129",
+  "actuel": [
+   5.35938,
+   43.38453
+  ],
+  "plan": [
+   5.359077,
+   43.3845995
+  ],
+  "ecart_m": 26,
+  "retenu": true
+ },
+ {
+  "nom": "Église Saint-Jérôme",
+  "feuille": "78 Fi 130",
+  "actuel": [
+   5.4203,
+   43.33098
+  ],
+  "plan": [
+   5.4201079,
+   43.3312997
+  ],
+  "ecart_m": 39,
+  "retenu": true
+ },
+ {
+  "nom": "Église Saint-Barnabé",
+  "feuille": "78 Fi 130",
+  "actuel": [
+   5.41941,
+   43.3039
+  ],
+  "plan": [
+   5.4200462,
+   43.3039456
+  ],
+  "ecart_m": 52,
+  "retenu": true
+ },
+ {
+  "nom": "Église Saint-Julien",
+  "feuille": "78 Fi 130",
+  "actuel": [
+   5.44725,
+   43.3113
+  ],
+  "plan": [
+   5.4466013,
+   43.3111086
+  ],
+  "ecart_m": 57,
+  "retenu": true
+ },
+ {
+  "nom": "Château-Gombert, Saint-Matthieu",
+  "feuille": "78 Fi 130",
+  "actuel": [
+   5.44032,
+   43.35241
+  ],
+  "plan": [
+   5.44063,
+   43.3525228
+  ],
+  "ecart_m": 28,
+  "retenu": true
+ },
+ {
+  "nom": "Église Saint-Loup",
+  "feuille": "78 Fi 132",
+  "actuel": [
+   5.4307,
+   43.28257
+  ],
+  "plan": [
+   5.4312019,
+   43.2827247
+  ],
+  "ecart_m": 44,
+  "retenu": true
+ },
+ {
+  "nom": "Église Sainte-Marguerite",
+  "feuille": "78 Fi 132",
+  "actuel": [
+   5.40998,
+   43.26566
+  ],
+  "plan": [
+   5.4095584,
+   43.264856
+  ],
+  "ecart_m": 96,
+  "retenu": true
+ },
+ {
+  "nom": "Église Saint-Menet",
+  "feuille": "78 Fi 132",
+  "actuel": [
+   5.49742,
+   43.28776
+  ],
+  "plan": [
+   5.4968097,
+   43.2883143
+  ],
+  "ecart_m": 79,
+  "retenu": true
+ },
+ {
+  "nom": "Abbaye Saint-Victor",
+  "feuille": "78 Fi 131",
+  "actuel": [
+   5.36558,
+   43.29032
+  ],
+  "plan": [
+   5.3655913,
+   43.290457
+  ],
+  "ecart_m": 15,
+  "retenu": true
+ },
+ {
+  "nom": "Église Saint-Giniez",
+  "feuille": "78 Fi 131",
+  "actuel": [
+   5.38559,
+   43.27068
+  ],
+  "plan": [
+   5.3861868,
+   43.2705671
+  ],
+  "ecart_m": 50,
+  "retenu": true
+ }
+]

@@ -1,0 +1,2094 @@
+{
+ "type": "AnnotationPage",
+ "@context": "http://www.w3.org/ns/anno.jsonld",
+ "items": [
+  {
+   "id": "https://medrbx.github.io/carte-bnr/test-allmaps/marseille-delavau-1830.json#78Fi129",
+   "type": "Annotation",
+   "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+   ],
+   "motivation": "georeferencing",
+   "target": {
+    "type": "SpecificResource",
+    "source": {
+     "id": "https://archives.marseille.fr/iiif/pool1/marseille/documents/AC13055_78Fi/AC13055_78Fi129/FOND.TIF",
+     "type": "ImageService3",
+     "width": 7773,
+     "height": 10145,
+     "partOf": [
+      {
+       "id": "https://archives.marseille.fr/ark:/82766/567034.3133794/canvas/0/1",
+       "type": "Canvas",
+       "partOf": [
+        {
+         "id": "https://archives.marseille.fr/ark:/82766/567034.3133794/manifest",
+         "type": "Manifest"
+        }
+       ]
+      }
+     ]
+    },
+    "selector": {
+     "type": "SvgSelector",
+     "value": "<svg width=\"7773\" height=\"10145\"><polygon points=\"705,2420 7511,2337 7550,9690 709,9748\" /></svg>"
+    }
+   },
+   "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+     "type": "thinPlateSpline"
+    },
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        705,
+        2420
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2753865,
+        43.4129258
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        706,
+        3886
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2743756,
+        43.3916663
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        707,
+        5351
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2733682,
+        43.3704565
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        707,
+        6817
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2723643,
+        43.349296
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        708,
+        8282
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2713638,
+        43.3281848
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        709,
+        9748
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2703667,
+        43.3071226
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2406,
+        2399
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3093821,
+        43.4120419
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2409,
+        3866
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3083541,
+        43.3907751
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2412,
+        5333
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3073296,
+        43.369558
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2414,
+        6800
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3063086,
+        43.3483903
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2417,
+        8267
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3052911,
+        43.3272719
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2419,
+        9734
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3042771,
+        43.3062027
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        4108,
+        2378
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3433436,
+        43.4111487
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        4112,
+        3847
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3422984,
+        43.3898746
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        4117,
+        5315
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3412568,
+        43.3686503
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        4121,
+        6783
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3402187,
+        43.3474754
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        4125,
+        8251
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3391842,
+        43.3263499
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        4130,
+        9719
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3381533,
+        43.3052736
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5810,
+        2358
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3772712,
+        43.4102464
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5816,
+        3827
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3762088,
+        43.388965
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5822,
+        5296
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3751499,
+        43.3677334
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5828,
+        6766
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3740948,
+        43.3465514
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5834,
+        8235
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3730432,
+        43.3254188
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5840,
+        9704
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3719952,
+        43.3043354
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7511,
+        2337
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4111649,
+        43.4093348
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7519,
+        3808
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4100851,
+        43.3880462
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7527,
+        5278
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4090091,
+        43.3668074
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7534,
+        6749
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4079367,
+        43.3456183
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7542,
+        8219
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.406868,
+        43.3244786
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7550,
+        9690
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.405803,
+        43.3033882
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://medrbx.github.io/carte-bnr/test-allmaps/marseille-delavau-1830.json#78Fi130",
+   "type": "Annotation",
+   "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+   ],
+   "motivation": "georeferencing",
+   "target": {
+    "type": "SpecificResource",
+    "source": {
+     "id": "https://archives.marseille.fr/iiif/pool1/marseille/documents/AC13055_78Fi/AC13055_78Fi130/FOND.TIF",
+     "type": "ImageService3",
+     "width": 7688,
+     "height": 10109,
+     "partOf": [
+      {
+       "id": "https://archives.marseille.fr/ark:/82766/567035.3133795/canvas/0/1",
+       "type": "Canvas",
+       "partOf": [
+        {
+         "id": "https://archives.marseille.fr/ark:/82766/567035.3133795/manifest",
+         "type": "Manifest"
+        }
+       ]
+      }
+     ]
+    },
+    "selector": {
+     "type": "SvgSelector",
+     "value": "<svg width=\"7688\" height=\"10109\"><polygon points=\"269,2143 7083,2088 7094,9428 239,9470\" /></svg>"
+    }
+   },
+   "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+     "type": "thinPlateSpline"
+    },
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        269,
+        2143
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4113225,
+        43.4090408
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        263,
+        3608
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4100872,
+        43.3879149
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        257,
+        5074
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4088532,
+        43.3667889
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        251,
+        6539
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4076205,
+        43.3456627
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        245,
+        8005
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.406389,
+        43.3245365
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        239,
+        9470
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4051589,
+        43.3034101
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        1972,
+        2129
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.445448,
+        43.4081446
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        1969,
+        3595
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4442415,
+        43.3870087
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        1965,
+        5061
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4430362,
+        43.3658727
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        1961,
+        6527
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4418322,
+        43.3447366
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        1957,
+        7993
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4406294,
+        43.3236004
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        1953,
+        9460
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4394279,
+        43.3024641
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3676,
+        2116
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4795726,
+        43.4072382
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3674,
+        3582
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4783947,
+        43.3860923
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3672,
+        5049
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4772181,
+        43.3649464
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3670,
+        6516
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4760428,
+        43.3438003
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3668,
+        7982
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4748687,
+        43.3226541
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3666,
+        9449
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4736958,
+        43.3015078
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5380,
+        2102
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5136961,
+        43.4063217
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5380,
+        3569
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5125469,
+        43.3851658
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5380,
+        5036
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.511399,
+        43.3640098
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5380,
+        6504
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5102523,
+        43.3428537
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5380,
+        7971
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5091069,
+        43.3216975
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5380,
+        9438
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5079626,
+        43.3005412
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7083,
+        2088
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5478185,
+        43.4053949
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7085,
+        3556
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5466981,
+        43.384229
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7087,
+        5024
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5455788,
+        43.363063
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7090,
+        6492
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5444608,
+        43.3418969
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7092,
+        7960
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.543344,
+        43.3207307
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7094,
+        9428
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5422284,
+        43.2995644
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://medrbx.github.io/carte-bnr/test-allmaps/marseille-delavau-1830.json#78Fi131",
+   "type": "Annotation",
+   "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+   ],
+   "motivation": "georeferencing",
+   "target": {
+    "type": "SpecificResource",
+    "source": {
+     "id": "https://archives.marseille.fr/iiif/pool1/marseille/documents/AC13055_78Fi/AC13055_78Fi131/FOND.TIF",
+     "type": "ImageService3",
+     "width": 7773,
+     "height": 10133,
+     "partOf": [
+      {
+       "id": "https://archives.marseille.fr/ark:/82766/567036.3133796/canvas/0/1",
+       "type": "Canvas",
+       "partOf": [
+        {
+         "id": "https://archives.marseille.fr/ark:/82766/567036.3133796/manifest",
+         "type": "Manifest"
+        }
+       ]
+      }
+     ]
+    },
+    "selector": {
+     "type": "SvgSelector",
+     "value": "<svg width=\"7773\" height=\"10133\"><polygon points=\"616,499 7427,504 7388,7832 572,7842\" /></svg>"
+    }
+   },
+   "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+     "type": "thinPlateSpline"
+    },
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        616,
+        499
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2702715,
+        43.307082
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        607,
+        1968
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2691604,
+        43.2858764
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        598,
+        3436
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2680503,
+        43.2646649
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        590,
+        4905
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2669409,
+        43.2434475
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        581,
+        6373
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2658325,
+        43.2222241
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        572,
+        7842
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2647249,
+        43.2009948
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2319,
+        500
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3041594,
+        43.3062174
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2310,
+        1968
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3030461,
+        43.2850119
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2302,
+        3436
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3019337,
+        43.2638005
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2293,
+        4904
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3008222,
+        43.2425831
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2285,
+        6372
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2997115,
+        43.2213597
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2276,
+        7840
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.2986017,
+        43.2001304
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        4022,
+        502
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3380822,
+        43.3053419
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        4013,
+        1969
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3369667,
+        43.2841365
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        4005,
+        3436
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3358521,
+        43.262925
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3997,
+        4903
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3347384,
+        43.2417077
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3988,
+        6370
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3336255,
+        43.2204843
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3980,
+        7837
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3325136,
+        43.1992551
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5724,
+        503
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.37204,
+        43.3044554
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5716,
+        1969
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3709223,
+        43.28325
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5708,
+        3435
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3698055,
+        43.2620386
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5700,
+        4902
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3686896,
+        43.2408213
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5692,
+        6368
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3675746,
+        43.219598
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5684,
+        7834
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.3664604,
+        43.1983687
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7427,
+        504
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4060329,
+        43.3035579
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7419,
+        1970
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.404913,
+        43.2823525
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7411,
+        3435
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.403794,
+        43.2611411
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7404,
+        4901
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4026758,
+        43.2399238
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7396,
+        6366
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4015586,
+        43.2187006
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7388,
+        7832
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4004423,
+        43.1974713
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://medrbx.github.io/carte-bnr/test-allmaps/marseille-delavau-1830.json#78Fi132",
+   "type": "Annotation",
+   "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+   ],
+   "motivation": "georeferencing",
+   "target": {
+    "type": "SpecificResource",
+    "source": {
+     "id": "https://archives.marseille.fr/iiif/pool1/marseille/documents/AC13055_78Fi/AC13055_78Fi132/FOND.TIF",
+     "type": "ImageService3",
+     "width": 7845,
+     "height": 10229,
+     "partOf": [
+      {
+       "id": "https://archives.marseille.fr/ark:/82766/567037.3133797/canvas/0/1",
+       "type": "Canvas",
+       "partOf": [
+        {
+         "id": "https://archives.marseille.fr/ark:/82766/567037.3133797/manifest",
+         "type": "Manifest"
+        }
+       ]
+      }
+     ]
+    },
+    "selector": {
+     "type": "SvgSelector",
+     "value": "<svg width=\"7845\" height=\"10229\"><polygon points=\"362,583 7156,592 7123,7919 288,7881\" /></svg>"
+    }
+   },
+   "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+     "type": "thinPlateSpline"
+    },
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        362,
+        583
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4062189,
+        43.3033279
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        347,
+        2043
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4050572,
+        43.2822114
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        332,
+        3502
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4038967,
+        43.2610948
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        318,
+        4962
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4027374,
+        43.239978
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        303,
+        6421
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4015793,
+        43.2188612
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        288,
+        7881
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4004225,
+        43.1977442
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2060,
+        585
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4401446,
+        43.3023693
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2048,
+        2046
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4390113,
+        43.2812314
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2035,
+        3507
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4378791,
+        43.2600933
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2022,
+        4968
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4367481,
+        43.2389552
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        2010,
+        6429
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4356184,
+        43.2178169
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        1997,
+        7890
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4344898,
+        43.1966786
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3759,
+        588
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4740692,
+        43.3014006
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3748,
+        2050
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4729642,
+        43.2802412
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3738,
+        3512
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4718604,
+        43.2590818
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3727,
+        4975
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4707577,
+        43.2379222
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3716,
+        6438
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.4696563,
+        43.2167625
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        3706,
+        7900
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.468556,
+        43.1956028
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5458,
+        590
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5079927,
+        43.3004219
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5449,
+        2054
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.506916,
+        43.2792411
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5440,
+        3518
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5058405,
+        43.2580601
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5432,
+        4982
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5047662,
+        43.2368791
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5423,
+        6446
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.503693,
+        43.215698
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        5414,
+        7910
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.502621,
+        43.1945168
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7156,
+        592
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5419152,
+        43.299433
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7149,
+        2057
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5408668,
+        43.2782308
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7143,
+        3523
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5398195,
+        43.2570284
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7136,
+        4988
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5387734,
+        43.235826
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7130,
+        6454
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5377285,
+        43.2146234
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "resourceCoords": [
+        7123,
+        7919
+       ]
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        5.5366847,
+        43.1934208
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
